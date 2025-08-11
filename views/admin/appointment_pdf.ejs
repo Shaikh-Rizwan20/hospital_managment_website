@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Appointments PDF</title>
+  <style>
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      font-size: 12px;
+    }
+    th, td {
+      border: 1px solid #333;
+      padding: 6px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <h2 style="text-align:center;">Appointments List</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Patient Name</th>
+        <th>Contact</th>
+        <th>Email</th>
+        <th>Doctor</th>
+        <th>Date</th>
+        <th>Time</th>
+        <th>Reason</th>
+        <th>Gender</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% details.forEach((d) => { %>
+        <tr>
+          <td><%= d.appointment_id %></td>
+          <td><%= d.patient_name %></td>
+          <td><%= d.contact_number %></td>
+          <td><%= d.email %></td>
+          <td><%= d.doctor %></td>
+          <td><%= d.appointment_date%></td>
+          <td><%= d.appointment_time %></td>
+          <td><%= d.reason %></td>
+          <td><%= d.gender %></td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</body>
+</html>

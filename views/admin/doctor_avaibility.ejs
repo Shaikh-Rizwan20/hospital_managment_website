@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Doctor Availability</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(to right, #8e2de2, #4a00e0);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+    }
+
+    .form-container {
+      background-color: #fff;
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2);
+      width: 100%;
+      max-width: 400px;
+      transition: transform 0.3s ease;
+      margin-top: 150px;
+    }
+
+    .form-container:hover {
+      transform: scale(1.02);
+    }
+
+    h2 {
+      text-align: center;
+      color: #4a00e0;
+      margin-bottom: 30px;
+      font-weight: 600;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 15px;
+      color: #333;
+    }
+
+    input[type="text"],
+    input[type="time"] {
+      width: 100%;
+      padding: 10px 15px;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      background-color: #f9f9f9;
+      font-size: 14px;
+      transition: border 0.3s ease;
+    }
+
+    input:focus {
+      border-color: #8e2de2;
+      outline: none;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      background: linear-gradient(to right, #8e2de2, #4a00e0);
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.3s ease, transform 0.2s;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      background: linear-gradient(to right, #4a00e0, #8e2de2);
+    }
+
+    @media (max-width: 667px) {
+      .form-container {
+        float: left;
+        margin-top: 500px;
+      }
+    }
+  </style>
+</head>
+<body>
+<br><br><br>
+  <div class="form-container">
+    <h2>Doctor Availability</h2>
+    <form action="/admin/submit" method="POST">
+      <div class="form-group">
+        <label for="doctor_name">Doctor Name</label>
+        <input type="text" id="doctor_name" name="doctor_name" required />
+      </div>
+
+      <div class="form-group">
+        <label for="monday">Monday</label>
+        <input type="time" id="monday" name="monday" />
+      </div>
+
+      <div class="form-group">
+        <label for="tuesday">Tuesday</label>
+        <input type="time" id="tuesday" name="tuesday" />
+      </div>
+
+      <div class="form-group">
+        <label for="wednesday">Wednesday</label>
+        <input type="time" id="wednesday" name="wednesday" />
+      </div>
+
+      <div class="form-group">
+        <label for="thursday">Thursday</label>
+        <input type="time" id="thursday" name="thursday" />
+      </div>
+
+      <div class="form-group">
+        <label for="friday">Friday</label>
+        <input type="time" id="friday" name="friday" />
+      </div>
+
+      <div class="form-group">
+        <label for="saturday">Saturday</label>
+        <input type="time" id="saturday" name="saturday" />
+      </div>
+
+      <button type="submit">Submit Availability</button>
+    </form>
+  </div>
+
+</body>
+</html>

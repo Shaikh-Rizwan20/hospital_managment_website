@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Department List | WellCure Admin</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet" />
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <style>
+
+.pagination {
+        gap: 10px;
+    }
+
+    .pagination .page-link {
+        border-radius: 50px;
+        padding: 10px 18px;
+        border: none;
+        background: linear-gradient(135deg, #ff6ec4, #7873f5);
+        color: white;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        box-shadow: 0 0 5px rgba(255, 110, 196, 0.4);
+        font-size: 16px;
+    }
+
+    .pagination .page-link:hover {
+        transform: scale(1.05);
+        box-shadow: 0 0 15px rgba(255, 110, 196, 0.6);
+        text-decoration: none;
+    }
+
+    .pagination .active .page-link {
+        background: linear-gradient(135deg, #00f2fe, #15324b);
+        box-shadow: 0 0 22px rgba(0, 242, 254, 0.6);
+        font-weight: bold;
+        border: 2px groove red;
+        color: #fff;
+        transform: scale(1.1); /* 👈 make it bigger */
+        font-size: 18px;       /* 👈 slightly larger text */
+    }
+
+    .pagination .page-item {
+        list-style: none;
+    }
+
+
+
+
+  body {
+    background-color: #f4f7fa;
+    font-family: 'Segoe UI', sans-serif;
+  }
+
+  .sidebar {
+    background-color: #4c4c7e;
+    min-height: 100vh;
+    padding-top: 1rem;
+  }
+
+  .sidebar .nav-link {
+    color: white;
+    margin-bottom: 10px;
+    border-radius: 10px;
+  }
+
+  .sidebar .nav-link:hover,
+  .sidebar .nav-link.active {
+    background-color: #6a68a0;
+    color: white;
+  }
+
+  .sidebar .navbar-brand {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: white;
+  }
+
+  .profile-img {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 2px solid white;
+    margin-bottom: 20px;
+  }
+
+  .table-responsive {
+    transition: transform 0.3s ease;
+  }
+
+  .table-responsive:hover {
+    transform: scale(1.01);
+  }
+
+  table tbody tr {
+    transition: transform 0.2s ease, background-color 0.2s ease;
+  }
+
+  table tbody tr:hover {
+    transform: scale(1.02);
+    background-color: rgb(100, 80, 53) !important;
+    color: white !important;
+    z-index: 1;
+  }
+
+  table tbody tr:hover td a {
+    color: white !important;
+  }
+.sidebar   ul li a{
+  text-decoration: none;
+  color: #f4f7fa;
+  margin-bottom: 40px;
+  margin-top: 30px;
+}
+.sidebar   ul li a:hover{
+  color: rgb(155, 134, 107);
+}
+
+  @media (max-width: 667px) {
+    .sidebar {
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      left: -250px;
+      width: 250px;
+      height: 300px;
+      z-index: 1050;
+      transition: left 0.3s ease;
+      overflow: scroll;
+    }
+
+    .sidebar.show {
+      left: 0;
+    }
+
+    .content-overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.3);
+      z-index: 1040;
+    }
+
+    .content-overlay.show {
+      display: block;
+    }
+
+    .table {
+      font-size: 0.85rem;
+    }
+
+    .btn {
+      font-size: 0.85rem;
+    }
+
+    .sidebar .nav-link {
+      font-size: 0.9rem;
+    }
+  }
+
+
+  .btn3{
+      width: 80px;
+      height: 50px;
+      float: left;
+      text-align: center;
+      text-decoration: none;
+      border-radius: 15%;
+      font-size: 13px;
+      background-color: rgb(133, 3, 3);
+      color:white;
+      box-shadow: 2px 5px 15px 2px rgb(100, 9, 9);
+      transform: 0.3s all ease-in-out;
+    }
+    .btn3:hover{
+      font-family: sans-serif ;
+      font-weight: bold;
+      width:90px;
+transform: scale(1.03);
+font-size: 16px;
+border-radius:22% ;
+border:2px groove red;
+
+    }
+</style>
+
+</head>
+<body>
+
+<!-- Sidebar -->
+<div class="d-flex">
+  <div id="sidebar" class="sidebar d-flex flex-column p-3">
+    <a href="/admin/dashboard" class="navbar-brand mb-4">WellCure</a>
+     <img src="/admin_files/images/icon/avatar-01.jpg" class="profile-img mx-auto" alt="Profile" />
+    <ul class="list-unstyled navbar__sub-list js-sub-list ms-4">
+    <li><a href="/admin/departments"><i class="fa-solid fa-building-columns me-2"></i>Departments</a></li><br>
+<li><a href="/admin/treatment"><i class="fa-solid fa-syringe me-2"></i>Add Treatment</a></li><br>
+<li><a href="/admin/appointment"><i class="fa-solid fa-calendar-check me-2"></i>Appointment</a></li><br>
+<li><a href="/admin/doctors"><i class="fa-solid fa-user-doctor me-2"></i>Doctors</a></li><br>
+<li><a href="/admin/avaibility"><i class="fa-regular fa-clock me-2"></i>Doctor Availability</a></li><br>
+<li class="has-sub">
+  <a class="js-arrow" href="#">
+    <i class="fa-solid fa-file-lines me-2"></i>Pages
+  </a>
+    <li><a href="/admin/login"><i class="fa-solid fa-right-to-bracket me-2"></i>Login</a></li>
+    <li><a href="/admin/register"><i class="fa-solid fa-user-plus me-2"></i>Register</a></li>
+    <li><a href="forget-pass.html"><i class="fa-solid fa-key me-2"></i>Forget Password</a></li>
+  </ul>
+</li>
+    </ul>
+  </div>
+
+  <!-- Content Area -->
+  <div class="flex-grow-1 p-4">
+    <!-- Mobile toggle -->
+    <button class="btn btn-outline-secondary d-md-none mb-3" onclick="toggleSidebar()">☰ Menu</button>
+
+    <h2 class="mb-4">Department List</h2>
+
+    <!-- Search & Add -->
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-center mb-4">
+      <input
+        type="text"
+        id="searchInput"
+        class="form-control mb-3 mb-md-0 w-100 w-md-50"
+        placeholder="Search departments..."
+        onkeyup="filterDepartments()"
+      />
+      <a href="/admin/create_deparments" class="btn btn-success rounded-pill px-4 py-2 ms-md-3">Add Department</a>
+      
+    </div>
+    <div class="d-flex justify-content-end mb-3">
+      <a href="/admin/departments/download-pdf" class="btn3 btn-danger">
+        Download PDF
+      </a>
+    </div>
+
+    <!-- Table -->
+    <div class="table-responsive">
+      <table class="table table-bordered table-striped align-middle">
+        <thead class="table-success">
+          <tr>
+            <th>ID</th>
+            <th>Department Name</th>
+            <th>Department Head</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% for (var i = 0; i < details.length; i++) { %>
+          <tr>
+            <td><%= details[i].department_id %></td>
+            <td><%= details[i].department_name %></td>
+            <td><%= details[i].department_head %></td>
+            <td>
+              <a href="/admin/delete_department/<%= details[i].department_id %>" class="btn btn-danger btn-sm me-2" onclick="return confirm('are you sure ')">Delete</a>
+              <a href="/admin/update_department/<%= details[i].department_id %>" class="btn btn-primary btn-sm">Update</a>
+            </td>
+          </tr>
+          <% } %>
+        </tbody>
+      </table>
+      <div class="d-flex justify-content-center mt-4">
+        <!-- Pagination -->
+        <nav aria-label="Doctor list pagination" class="mt-4">
+            <ul class="pagination justify-content-center">
+                <% for (let i = 1; i <= pages; i++) { %>
+                    <li class="page-item <%= (i === current) ? 'active' : '' %>">
+                        <a class="page-link" href="?page=<%= i %>">
+                            <%= i %>
+                        </a>
+                    </li>
+                <% } %>
+            </ul>
+        </nav>
+                    </div>
+                    
+                </div>
+            </div>
+        
+        
+        
+        
+
+    </div>
+  </div>
+</div>
+
+<!-- Overlay for mobile menu -->
+<div id="overlay" class="content-overlay" onclick="toggleSidebar()"></div>
+
+<!-- Script -->
+<script>
+  function filterDepartments() {
+    const input = document.getElementById("searchInput");
+    const filter = input.value.toLowerCase();
+    const rows = document.querySelectorAll("tbody tr");
+
+    rows.forEach(row => {
+      const cells = row.querySelectorAll("td");
+      const matches = Array.from(cells).some((td, index) => {
+        return index !== cells.length - 1 && td.textContent.toLowerCase().includes(filter);
+      });
+      row.style.display = matches ? "" : "none";
+    });
+  }
+
+  function toggleSidebar() {
+    const sidebar = document.getElementById('sidebar');
+    const overlay = document.getElementById('overlay');
+    sidebar.classList.toggle('show');
+    overlay.classList.toggle('show');
+  }
+</script>
+
+</body>
+</html>

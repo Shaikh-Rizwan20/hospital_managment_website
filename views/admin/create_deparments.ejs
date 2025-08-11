@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Department</title>
+    <style>
+        /* General Styles */
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f4f7fc;
+            color: #333;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Container for the form */
+        .form-container {
+            width: 100%;
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 30px;
+            background-color: rgb(51, 48, 53);
+            box-shadow: 0 5px 14px rgba(40, 11, 48, 0.815);
+            border-radius: 15px;
+            text-align: center;
+            border: 2px solid rgb(54, 71, 83);
+        }
+
+        /* Heading */
+        h2 {
+            color: #4CAF50;
+            margin-bottom: 20px;
+            font-size: 24px;
+            transition:0.3 ease-in-out ;
+        }
+
+        h2:hover{
+            color: white;
+            transform: scale(1.07);
+        }
+        /* Form Input Groups */
+        .input-group {
+            margin: 15px 0;
+            text-align: left;
+        }
+
+        .input-group label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 8px;
+            color:white;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+            box-sizing: border-box;
+
+        }
+        
+        .input-group input:focus {
+            border-color: #4CAF50;
+            outline: none;
+        }
+
+        /* Submit Button */
+        button {
+            background-color: #4CAF50;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s ease-in-out;
+        }
+
+        button:hover {
+            transform: scale(1.07);
+            background-color: #144750;
+            border: 1px groove red;
+            border-radius: 20px;
+            box-shadow: 0 5px 12px rgb(54, 1, 6);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="form-container">
+        <h2>Create Department</h2>
+        <form action="/admin/create_d" method="post">
+            <div class="input-group">
+                <label for="department_name">Department Name:</label>
+                <input type="text" name="department_name" id="department_name" required>
+            </div>
+            <div class="input-group">
+                <label for="department_head">Department Head:</label>
+                <input type="text" name="department_head" id="department_head" required>
+            </div>
+            <button type="submit">Submit</button>
+        </form>
+    </div>
+
+</body>
+</html>

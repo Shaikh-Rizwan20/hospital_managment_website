@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <!-- Required meta tags -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="au theme template">
+    <meta name="author" content="Hau Nguyen">
+    <meta name="keywords" content="au theme template">
+
+    <title>Dashboard</title>
+
+    <!-- Fontfaces CSS -->
+    <link href="/admin_files/css/font-face.css" rel="stylesheet" media="all">
+    <link href="/admin_files/vendor/font-awesome-4.7/css/font-awesome.min.css" rel="stylesheet" media="all">
+    <link href="/admin_files/vendor/font-awesome-5/css/fontawesome-all.min.css" rel="stylesheet" media="all">
+    <link href="/admin_files/vendor/mdi-font/css/material-design-iconic-font.min.css" rel="stylesheet" media="all">
+
+    <!-- Bootstrap CSS -->
+    <link href="/admin_files/vendor/bootstrap-4.1/bootstrap.min.css" rel="stylesheet" media="all">
+
+    <!-- Vendor CSS -->
+    <link href="/admin_files/vendor/animsition/animsition.min.css" rel="stylesheet" media="all">
+    <link href="/admin_files/vendor/bootstrap-progressbar/bootstrap-progressbar-3.3.4.min.css" rel="stylesheet" media="all">
+    <link href="/admin_files/vendor/wow/animate.css" rel="stylesheet" media="all">
+    <link href="/admin_files/vendor/css-hamburgers/hamburgers.min.css" rel="stylesheet" media="all">
+    <link href="/admin_files/vendor/slick/slick.css" rel="stylesheet" media="all">
+    <link href="/admin_files/vendor/select2/select2.min.css" rel="stylesheet" media="all">
+    <link href="/admin_files/vendor/perfect-scrollbar/perfect-scrollbar.css" rel="stylesheet" media="all">
+    <script src="https://cdn.ckeditor.com/ckeditor5/12.0.0/classic/ckeditor.js"></script>
+
+    <!-- Main CSS -->
+    <link href="/admin_files/css/theme.css" rel="stylesheet" media="all">
+
+    <style>
+      .hospital_logo img {
+        width: 100%;
+        max-width: 150px;
+        height: auto;
+        margin-top: 20px;
+      }
+      .owner img {
+        height: 60px;
+      }
+      .word {
+        margin-top: 20px;
+      }
+      .logo {
+        background-color: aquamarine;
+      }
+      @media (max-width: 667px) {
+        .hospital_logo,
+        .bar,
+        .bar img {
+          display: none !important;
+        }
+        menu-sidebar{
+            float: left;
+            position: re;
+        }
+      }
+    </style>
+  </head>
+  <body class="animsition">
+    <div class="page-wrapper">
+      <!-- HEADER MOBILE -->
+      <header class="header-mobile d-block d-lg-none">
+        <div class="header-mobile__bar">
+          <div class="container-fluid">
+            <div class="header-mobile-inner">
+              <a class="logo" href="index.html">
+                <img src="/admin_files/images/icon/logo.png" alt="CoolAdmin" />
+              </a>
+              <button class="hamburger hamburger--slider" type="button">
+                <span class="hamburger-box">
+                  <span class="hamburger-inner"></span>
+                </span>
+              </button>
+            </div>
+          </div>
+        </div>
+        <nav class="navbar-mobile">
+          <div class="container-fluid">
+            <ul class="navbar-mobile__list list-unstyled">
+              <li class="active has-sub">
+                <a class="js-arrow" href="/admin">
+                  <i class="fas fa-tachometer-alt"></i>Dashboard</a>
+              </li>
+              <li class="has-sub">
+                <a class="js-arrow" href="/admin/About_hospital">
+                  <i class="fas fa-info-circle"></i>About hospital</a>
+              </li>
+              <li><a href="/admin/departments"><i class="fas fa-building"></i>Departments</a></li>
+              <li><a href="/admin/treatment"><i class="fas fa-plus"></i>Add Treatment</a></li>
+              <li><a href="/admin/appointment"><i class="fas fa-calendar-check"></i>Appointment</a></li>
+              <li><a href="/admin/doctors"><i class="fas fa-user-md"></i>Doctors</a></li>
+              <li><a href="/admin/avaibility"><i class="fas fa-clock"></i>Doctor Availability</a></li>
+              <li class="has-sub">
+                <a class="js-arrow" href="#">
+                  <i class="fas fa-copy"></i>Pages</a>
+                <ul class="list-unstyled navbar__sub-list js-sub-list">
+                  <li><a href="/admin/login">Login</a></li>
+                  <li><a href="/admin/register">Register</a></li>
+                  <li><a href="forget-pass.html">Forget Password</a></li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+        </nav>
+      </header>
+      <!-- END HEADER MOBILE -->
+
+      <!-- MENU SIDEBAR -->
+      <aside class="menu-sidebar d-none d-lg-block">
+        <div class="logo">
+          <a href="#">
+            <img src="/admin_files/images/icon/logo.png" alt="Cool Admin" />
+          </a>
+        </div>
+        <div class="menu-sidebar__content js-scrollbar1" style="background-color: rgb(34, 104, 89); border-right: 2px groove red;">
+          <nav class="navbar-sidebar">
+            <ul class="list-unstyled navbar__list">
+              <li class="active has-sub"><a class="js-arrow" href="/admin"><i class="fas fa-tachometer-alt"></i>Dashboard</a></li>
+              <li class="has-sub"><a class="js-arrow" href="/admin/About_hospital"><i class="fas fa-info-circle"></i>About hospital</a></li>
+              <li><a href="/admin/departments"><i class="fas fa-building"></i>Departments</a></li>
+              <li><a href="/admin/treatment"><i class="fas fa-plus"></i>Add Treatment</a></li>
+              <li><a href="/admin/appointment"><i class="fas fa-calendar-check"></i>Appointment</a></li>
+              <li><a href="/admin/doctors"><i class="fas fa-user-md"></i>Doctors</a></li>
+              <li><a href="/admin/avaibility" style="color: white;"><i class="fas fa-clock"></i>Doctor Availability</a></li>
+              <li class="has-sub">
+                <a class="js-arrow" href="#">
+                  <i class="fas fa-copy"></i>Pages</a>
+                <ul class="list-unstyled navbar__sub-list js-sub-list">
+                  <li><a href="/admin/login">Login</a></li>
+                  <li><a href="/admin/register">Register</a></li>
+                  <li><a href="forget-pass.html">Forget Password</a></li>
+                </ul>
+              </li>
+            </ul>
+          </nav>
+        </div>
+      </aside>
+      <!-- END MENU SIDEBAR -->
+
+      <!-- PAGE CONTAINER -->
+      <div class="page-container">
+        <!-- HEADER DESKTOP -->
+        <header class="header-desktop bar">
+          <div class="section__content section__content--p30">
+            <div class="container-fluid d-flex flex-wrap justify-content-between align-items-center">
+              <div class="hospital_logo"><img src="/img/download.png" class="img-fluid" alt="Hospital Logo" style="margin-top: -5px;width: 400px;"></div>
+              <div class="header-wrap d-flex align-items-center">
+                <div class="account-wrap d-flex align-items-center">
+                  <div class="account-item clearfix js-item-menu owner">
+                    <img src="/admin_files/images/icon/avatar-01.jpg" alt="John Doe" class="img-fluid rounded-circle" />
+                  </div>
+                  <div class="content word ml-2">
+                    <a class="js-acc-btn" href="#">John Doe</a>
+                  </div>
+                  <div class="account-dropdown js-dropdown">
+                    <div class="info clearfix">
+                      <div class="image">
+                        <a href="#">
+                          <img src="/admin_files/images/icon/avatar-01.jpg" alt="John Doe" />
+                        </a>
+                      </div>
+                      <div class="content">
+                        <h5 class="name"><a href="#">John Doe</a></h5>
+                        <span class="email">johndoe@example.com</span>
+                      </div>
+                    </div>
+                    <div class="account-dropdown__body">
+                      <div class="account-dropdown__item">
+                        <a href="#"><i class="zmdi zmdi-account"></i>Account</a>
+                      </div>
+                      <div class="account-dropdown__item">
+                        <a href="#"><i class="zmdi zmdi-settings"></i>Setting</a>
+                      </div>
+                      <div class="account-dropdown__item">
+                        <a href="#"><i class="zmdi zmdi-money-box"></i>Billing</a>
+                      </div>
+                    </div>
+                    <div class="account-dropdown__footer">
+                      <a href="#"><i class="zmdi zmdi-power"></i>Logout</a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </header>
+        <!-- MAIN CONTENT -->
+        <!-- <div class="main-content">
+          <div class="section__content section__content--p30">
+            <div class="container-fluid">
+              <div class="row">
+                <div class="col-md-4 mb-4">
+                  <div class="card text-white bg-dark p-3">
+                    <h2>Total number of patients</h2>
+                    <h1>Hi</h1>
+                  </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                  <div class="card text-white bg-dark p-3">
+                    <h2>Total number of doctors</h2>
+                  </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                  <div class="card text-white bg-dark p-3">
+                    <h2>Total number of departments</h2>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div> -->
+        <!-- END MAIN CONTENT -->
+      </div>
+    </div>
+
+    <!-- JS Scripts -->
+    <script src="/admin_files/vendor/jquery-3.2.1.min.js"></script>
+    <script src="/admin_files/vendor/bootstrap-4.1/popper.min.js"></script>
+    <script src="/admin_files/vendor/bootstrap-4.1/bootstrap.min.js"></script>
+  </body>
+</html>

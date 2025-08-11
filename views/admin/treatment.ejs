@@ -1,0 +1,258 @@
+<%- include("index.ejs") %>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin - Add New Treatment</title>
+  <style>
+    /* Global Styles */
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #d1dcee;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .form-container {
+      background-color: #18022bec;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      padding: 30px;
+      border-radius: 8px;
+      width: 100%;
+      max-width: 700px;
+      color:white;
+      box-sizing: border-box;
+  height: auto;
+  white-space: inherit;
+  margin-top: auto;
+    }
+
+    h2 {
+      text-align: center;
+      color:white;
+      margin-bottom: 20px;
+      font-size: 24px;
+    }
+
+    /* Form Elements */
+    label {
+      font-weight: bold;
+      display: block;
+      margin-top: 15px;
+      color: #f1efef;
+    }
+
+    input[type="text"], input[type="number"], input[type="date"], select, textarea {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0 20px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      box-sizing: border-box;
+      font-size: 14px;
+    }
+
+    textarea {
+      height: 150px;
+      resize: vertical;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      background-color: #4CAF50;
+      color: white;
+      font-size: 16px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #45a049;
+    }
+
+    select, input[type="date"] {
+      font-size: 14px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    /* Responsive design */
+    @media screen and (max-width: 768px) {
+      .form-container {
+        width: 90%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="form-container">
+  <br><br>
+    <h2>Admin - Add New Treatment</h2>
+    
+    <form action="/admin/add_treatment" method="POST" >
+  
+    
+      <div class="form-group">
+        <label for="treatment_name">Treatment Name:</label>
+        <input type="text" id="treatment_name" name="treatment_name" required>
+      </div>
+
+      <div class="form-group">
+        <label for="treatment_type">Treatment Type:</label>
+        <select id="treatment_type" name="treatment_type" required>
+          <option value="Surgery">Surgery</option>
+          <option value="Medication">Medication</option>
+          <option value="Therapy">Therapy</option>
+          <option value="Diagnostic">Diagnostic</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="treatment_description">Treatment Description:</label>
+        <textarea id="treatment_description" name="treatment_description" required></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="treatment_duration">Treatment Duration:</label>
+        <input type="text" id="treatment_duration" name="treatment_duration" required>
+      </div>
+
+      <div class="form-group">
+        <label for="treatment_cost">Treatment Cost:</label>
+        <input type="number" id="treatment_cost" name="treatment_cost">
+      </div>
+
+      <div class="form-group">
+        <label for="insurance_coverage">Insurance Coverage:</label>
+        <select id="insurance_coverage" name="insurance_coverage">
+          <option value="Yes">Yes</option>
+          <option value="No">No</option>
+          <option value="Partial">Partial</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="age_group">Age Group:</label>
+        <select id="age_group" name="age_group">
+          <option value="Children">Children</option>
+          <option value="Adults">Adults</option>
+          <option value="Elderly">Elderly</option>
+          <option value="All Ages">All Ages</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="gender">Gender:</label>
+        <select id="gender" name="gender">
+          <option value="Male">Male</option>
+          <option value="Female">Female</option>
+          <option value="Both">Both</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="assigned_doctor">Assigned Doctor:</label>
+        <select id="assigned_doctor" name="assigned_doctor" required>
+          <option value="doctor1">Dr. Smith</option>
+          <option value="doctor2">Dr. Johnson</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="specialization">Doctor's Specialization:</label>
+        <input type="text" id="specialization" name="specialization" required>
+      </div>
+
+      <div class="form-group">
+        <label for="available_from">Available From:</label>
+        <input type="date" id="available_from" name="available_from" required>
+      </div>
+
+      <div class="form-group">
+        <label for="available_to">Available To:</label>
+        <input type="date" id="available_to" name="available_to">
+      </div>
+
+      <div class="form-group">
+        <label for="location">Location:</label>
+        <input type="text" id="location" name="location">
+      </div>
+
+      <div class="form-group">
+        <label for="notes">Additional Notes:</label>
+        <textarea id="notes" name="notes"></textarea>
+      </div>
+
+      <button>Submit</button>
+
+    </form>
+  </div>
+
+</body>
+</html>
+
+
+<!-- CREATE TABLE product(product_id INT PRIMARY KEY AUTO_INCREMENT,
+product_name VARCHAR(100),
+product_company VARCHAR(200),
+product_colors VARCHAR(100),
+product_image1 TEXT,
+product_image2 TEXT,
+product_image3 TEXT,
+product_image4 TEXT,
+product_details TEXT,
+product_label VARCHAR(100)
+
+);
+
+CREATE TABLE product_pricing(product_pricing_id INT PRIMARY KEY AUTO_INCREMENT,  
+product_id INT, 
+product_size VARCHAR(10),
+product_price INT,
+product_duplicate_price INT); -->
+<!--
+product_name
+product_company
+product_colors
+product_image1
+product_image2
+product_image3
+product_image4
+product_details
+
+product_pricing 
+product_pricing_id 
+product_id
+product_size
+product_price
+product_label(Featured,Best,Selling,Flash Sale ,None)
+ -->
+ <!-- CREATE TABLE treatments (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  treatment_name VARCHAR(255),
+  treatment_type VARCHAR(50),
+  treatment_description TEXT,
+  treatment_duration VARCHAR(100),
+  treatment_cost DECIMAL(10, 2),
+  insurance_coverage VARCHAR(50),
+  age_group VARCHAR(50),
+  gender VARCHAR(50),
+  assigned_doctor VARCHAR(255),
+  specialization VARCHAR(255),
+  available_from DATE,
+  available_to DATE,
+  location VARCHAR(255),
+  notes TEXT
+); -->
