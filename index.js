@@ -18,5 +18,4 @@ var admin_route = require("./routes/admin_route");
 app.use("/",user_route);
 app.use("/admin",admin_route);
 
-app.listen(1000);
-m
+app.listen(2000);

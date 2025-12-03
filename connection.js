@@ -5,7 +5,7 @@ var conn = mysql.createConnection({
     "host":"localhost",
     "user":"root",
     "password":"",
-    "database":"ultras_nodejs"
+    "database":"hospital_website"
 });
 var exe = util.promisify(conn.query).bind(conn);
 module.exports = exe;

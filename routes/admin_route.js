@@ -117,7 +117,7 @@ res.render("admin/login_admin.ejs");
 });
 router.get("/home",function(req,res){
     
-    res.render("admin/index.ejs");
+    res.redirect("/admin/admin_sing_in.ejs");
 })
 router.get("/About_hospital",function(req,res){
   res.render("admin/About_hospital.ejs");
@@ -126,7 +126,17 @@ router.get("/About_hospital",function(req,res){
 router.get("/login",function(req,res){
     res.render("admin/login_admin.ejs");
 });
-
+//admin sing in
+router.get("/admin_sing_in", async function(req,res){
+  res.render("admin/admin_sing_in.ejs")
+});
+//post admin sign in data
+router.post("/save_admin", async function(req,res){
+  let d = req.body;
+  let sql = `INSERT INTO a_login(email ,password) VALUES(?,?)`;
+  let data = await exe(sql,[d.email,d.password]);
+  res.send(data);
+})
 
 // 
 router.get("/appointment", async function(req,res){
@@ -325,7 +335,7 @@ router.post ("/update_d", async function(req,res){
 
 var data = await exe(sql);
 console.log(data.docotr_id);
-res.send(data);
+res.redirect("/admin/doctors");
 });
 
 router.post("/save_doctor", async function(req,res){
@@ -466,7 +476,7 @@ router.post("/update_d",async function(req,res){
     var sql = `UPDATE departments SET department_name='${d.department_name}',department_head='${d.department_head}' WHERE department_id  ='${d.department_id  }'`;
     var data = await exe(sql);
     console.log(data);
-    res.send(data);
+    res.redirect("/admin/department");
 });
 
 
